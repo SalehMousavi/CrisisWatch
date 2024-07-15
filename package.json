@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "express": "^4.19.2",
+    "three.js": "^0.77.0"
+  },
+  "scripts": {
+    "run": "node server.mjs",
+    "start": "node server.js"
+  },
+  "name": "crisiswatch",
+  "description": "",
+  "version": "1.0.0",
+  "main": "server.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

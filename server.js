@@ -1,15 +1,16 @@
-import { createServer } from 'node:http';
+const express = require('express');
+const path = require('path');
+const app = express();
 
-const hostname = '127.0.0.1';
-const port = 3000;
+// Serve static files from the "public" directory
+app.use(express.static(path.join(__dirname, 'public')));
 
-const server = createServer((req, res) => {
-  res.statusCode = 200;
-  res.setHeader('Content-Type', 'text/plain');
-  res.end('Hello World');
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-server.listen(port, hostname, () => {
-  console.log(`Server running at http://${hostname}:${port}/`);
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server is running on http://localhost:${PORT}`);
 });
 
