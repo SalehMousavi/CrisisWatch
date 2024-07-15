@@ -14,6 +14,17 @@ scene.add(cube);
 
 camera.position.z = 5;
 
+//Added to just play around with the buttons
+const but1 = document.getElementById('but1'); 
+but1.addEventListener("click", changeSpeed);
+
+function changeSpeed() {
+  cube.rotation.x += 0.1;
+  cube.rotation.y += 0.1;
+  console.log("Changed cube rotation");
+}
+//Added to just play around with the buttons
+
 // Animation loop
 function animate() {
   requestAnimationFrame(animate);
