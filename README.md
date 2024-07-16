@@ -1,6 +1,6 @@
 # CrisisWatch
 
-Run the following command in the same directory as server.js:
+Run the following command in the main directory:
 ```Linux 
 npm run dev
 ```
