@@ -4,7 +4,7 @@ import * as crisis from './crises.js';
 let begin = false;
 let loaded = false;
 let crisisList = [];
-let country = "Russia";
+let country = "Italy"; //palestine not working idk why, need more apis
 
 // get the html div element that contains the canvas
 const canvasContainer = document.querySelector('#canvasContainer');
