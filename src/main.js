@@ -1,4 +1,10 @@
 import * as THREE from 'three';
+import * as crisis from './crises.js';
+
+let begin = false;
+let loaded = false;
+let crisisList = [];
+let country = "Russia";
 
 // get the html div element that contains the canvas
 const canvasContainer = document.querySelector('#canvasContainer');
@@ -57,7 +63,7 @@ const earthGeo = new THREE.SphereGeometry(0.5,32,32);
 //const earthMat = new THREE.MeshBasicMaterial({color: 0xffffff});
 
 // make the earth, ambient light and poitner light objects for the scene
-const texture = new THREE.TextureLoader().load('src/mapearth.jpg');
+const texture = new THREE.TextureLoader().load('mapearth.jpg');
 const earthMat = new THREE.MeshPhongMaterial(({
   map: texture
 }));
@@ -83,7 +89,7 @@ scene.add(pointerLight);
 */
 
 // move the camer outside of the earth
-camera.position.z = 4;
+camera.position.z = 3;
 
 /* Old code
 // Added to just play around with the buttons
@@ -106,7 +112,60 @@ function animate() {
   targetRotationY = targetRotationY * slowingFactor;
   targetRotationX = targetRotationX * slowingFactor;
   renderer.render(scene, camera);
+  
 }
 
+async function runGetCrisis() {
+  if(!loaded) {
+    try {
+      let result = await crisis.getCrisis(country);
+      loaded = await result.status;
+      crisisList = await result.list;
+      console.log(result.list);
+    }
+    catch(error) {
+      console.log("Error: ", error);
+    }
+  }
+  else {
+    displayCrisisList();
+  }
+}
+
+function displayCrisisList() {
+  const crisisListElement = document.getElementById('crisisList');
+  const countryElement = document.getElementById('countryName');
+  countryElement.innerHTML = '';
+  countryElement.innerHTML = "Country: " + country;
+
+  crisisListElement.innerHTML = ''; // Clear any existing content
+
+  crisisList.forEach(crisis => {
+      const listItem = document.createElement('li');
+      listItem.textContent = crisis;
+      crisisListElement.appendChild(listItem);
+  });
+}
+
+function resetLoaded() {
+  console.log("Resetting loaded");
+  loaded = false;
+}
+// let now = new Date();
+// let timeLast;
+// if(!begin) {
+//   timeLast = now.getMinutes();
+//   begin = true;
+//   runGetCrisis();
+// }
+// let timeNow = now.getMinutes();
+// console.log(timeNow);
 animate();
+setInterval(runGetCrisis,1000);
+setInterval(resetLoaded, 10000);
+
+// if((timeNow - timeLast) > 1) {
+//   console.log("1 minute passed");
+//   runGetCrisis();
+// }
 
