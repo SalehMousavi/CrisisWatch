@@ -4,7 +4,7 @@ import * as crisis from './crises.js';
 let begin = false;
 let loaded = false;
 let crisisList = [];
-let country = "Italy"; //palestine not working idk why, need more apis
+let country = "Sudan"; //palestine not working idk why, need more apis
 
 // get the html div element that contains the canvas
 const canvasContainer = document.querySelector('#canvasContainer');
@@ -121,7 +121,7 @@ async function runGetCrisis() {
       let result = await crisis.getCrisis(country);
       loaded = await result.status;
       crisisList = await result.list;
-      console.log(result.list);
+      //console.log(result.list);
     }
     catch(error) {
       console.log("Error: ", error);
@@ -142,8 +142,11 @@ function displayCrisisList() {
 
   crisisList.forEach(crisis => {
       const listItem = document.createElement('li');
-      listItem.textContent = crisis;
-      crisisListElement.appendChild(listItem);
+      const info = document.createElement('p');
+      info.textContent = crisis?.content;
+      listItem.textContent = crisis?.name;
+      const listChild = crisisListElement.appendChild(listItem);
+      listChild.appendChild(info);
   });
 }
 
@@ -162,7 +165,7 @@ function resetLoaded() {
 // console.log(timeNow);
 animate();
 setInterval(runGetCrisis,1000);
-setInterval(resetLoaded, 10000);
+setInterval(resetLoaded, 100000);
 
 // if((timeNow - timeLast) > 1) {
 //   console.log("1 minute passed");

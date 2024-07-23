@@ -11,7 +11,7 @@ export async function getCrisis(country) {
         const data = await json.data;
         const done = await findCrisis(data);
         if(done) {
-            console.log(crisisList);
+            //console.log(crisisList);
             //console.log(idList);
         }
     } catch (error) {
@@ -23,6 +23,31 @@ export async function getCrisis(country) {
 
 let idList = [];
 let crisisList = [];
+
+function parseInfo(body){
+    let regex = /\*\*(.*?)\*\*/;
+    let match = body.match(regex);
+    
+    let beginningText = match[0];
+    if(match.includes("**Situation Overview & Humanitarian Needs**")) {
+        console.log("Yes");
+    }
+    let beginIndex = body.indexOf(beginningText);
+    //console.log(body);
+    if(beginIndex == -1) {
+        body = "Couldn't find Information";
+    }
+    else {
+        body = body.slice(beginIndex+beginningText.length);
+        let endIndex = body.indexOf("**");
+        if(endIndex == -1) {
+            endIndex = body.indexOf(".");
+        }
+        body = body.slice(0, endIndex);           
+    }
+    return body;
+}
+
 
 export async function findCrisis(data) {
     let unique = false;
@@ -41,10 +66,18 @@ export async function findCrisis(data) {
                 else {
                     break;
                 }
-                
+                //console.log(data.at(0).fields.body);
                 for(let disaster of data.at(0)?.fields?.disaster_type) {
-                    //console.log(disaster.name);
-                    crisisList.push(disaster.name);
+                    //console.log(disaster);
+                    let filteredBody;
+                    if(data.at(0).fields?.body) {
+                        filteredBody = parseInfo(data.at(0).fields.body);
+                    }
+                    console.log(filteredBody);
+                    crisisList.push({
+                    name: disaster.name,
+                    content: filteredBody
+                    });
                 }
             }
         }
@@ -53,7 +86,7 @@ export async function findCrisis(data) {
         }
     }
     if(unique == false) {
-        console.log("unique", unique);
+        //console.log("unique", unique);
         loaded = true;
     }
     return true;
