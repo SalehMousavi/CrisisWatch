@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import * as crisis from './crises.js';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 let begin = false;
 let loaded = false;
@@ -15,6 +16,15 @@ const camera = new THREE.PerspectiveCamera(45, canvasContainer.offsetWidth / can
 const renderer = new THREE.WebGLRenderer({
   canvas: document.querySelector('canvas')
 });
+renderer.setSize(canvasContainer.offsetWidth, canvasContainer.offsetHeight);
+canvasContainer.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.25;
+controls.enableZoom = true;
+controls.minDistance = 1.5;
+controls.maxDistance = 10;
 
 // declare variables to track mouse position and other mouse functionality
 let targetRotationX = 0.05;
@@ -109,10 +119,10 @@ function animate() {
   requestAnimationFrame(animate);
   earth.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), targetRotationX);
   earth.rotateOnWorldAxis(new THREE.Vector3(1, 0, 0), targetRotationY);
-  targetRotationY = targetRotationY * slowingFactor;
-  targetRotationX = targetRotationX * slowingFactor;
+  targetRotationY *= slowingFactor;
+  targetRotationX *= slowingFactor;
+  controls.update();
   renderer.render(scene, camera);
-  
 }
 
 async function runGetCrisis() {
